@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-12-04T05:46:42.057304+00:00",
+  "generated_at": "2026-12-05T14:03:39.104891+00:00",
   "funds": [
     {
       "id": "1168723",
       "name_he": "MTF סל אינדקס אנרגיה מתחדשת ישראל",
       "name_en": "Renewable Energy",
       "metrics": {
-        "return_1m": 0.12124645892351271,
-        "return_3m": 0.012276214833759624,
-        "return_6m": -0.22604614782948773,
-        "return_1y": 0.6089430894308943,
-        "volatility_1y": 0.3430598741595351,
-        "return_3y": 0.41690673166483494,
-        "volatility_3y": 0.2595158544638202,
+        "return_1m": 0.12994350282485878,
+        "return_3m": 0.02406554019457241,
+        "return_6m": -0.19549477071600962,
+        "return_1y": 0.6233766233766234,
+        "volatility_1y": 0.3431688087383211,
+        "return_3y": 0.40912163835272963,
+        "volatility_3y": 0.25914516542709237,
         "return_5y": null,
         "volatility_5y": null,
         "score_basis": "long_horizons",
-        "risk_adjusted_score": 1.5382169464497264,
-        "volatility_blended": 0.2943258626703681,
-        "history_days": 1228,
-        "last_price": 1979.0,
-        "last_date": "2026-12-03"
+        "risk_adjusted_score": 1.53921010576215,
+        "volatility_blended": 0.29415501680677103,
+        "history_days": 1229,
+        "last_price": 2000.0,
+        "last_date": "2026-12-04"
       },
       "stale": false,
-      "suggested_weight": 0.2035
+      "suggested_weight": 0.2027
     },
     {
       "id": "5130604",
@@ -47,7 +47,7 @@
         "last_date": "2026-12-03"
       },
       "stale": false,
-      "suggested_weight": 0.1986
+      "suggested_weight": 0.1979
     },
     {
       "id": "5109889",
@@ -71,7 +71,7 @@
         "last_date": "2026-12-03"
       },
       "stale": false,
-      "suggested_weight": 0.1936
+      "suggested_weight": 0.1929
     },
     {
       "id": "5131081",
@@ -95,31 +95,31 @@
         "last_date": "2026-12-03"
       },
       "stale": false,
-      "suggested_weight": 0.1656
+      "suggested_weight": 0.165
     },
     {
       "id": "1159243",
       "name_he": "ISHARES NASDAQ 100 UCITS ETF",
       "name_en": "Nasdaq 100 (unhedged, Barclays)",
       "metrics": {
-        "return_1m": -0.01421709894332368,
-        "return_3m": 0.015838447832112523,
-        "return_6m": 0.045010183299388995,
-        "return_1y": 0.09309757136770336,
-        "volatility_1y": 0.16491074893403215,
-        "return_3y": 0.15305166550017546,
-        "volatility_3y": 0.16536124788019602,
+        "return_1m": 0.01668321747765633,
+        "return_3m": 0.013061547595487832,
+        "return_6m": 0.025030036043251824,
+        "return_1y": 0.10944950151712174,
+        "volatility_1y": 0.16399444707783536,
+        "return_3y": 0.15215207343184645,
+        "volatility_3y": 0.16536943344720145,
         "return_5y": null,
         "volatility_5y": null,
         "score_basis": "long_horizons",
-        "risk_adjusted_score": 0.5329618143116002,
-        "volatility_blended": 0.16517353998596107,
-        "history_days": 1228,
-        "last_price": 513100.0,
-        "last_date": "2026-12-03"
+        "risk_adjusted_score": 0.572064337799606,
+        "volatility_blended": 0.1647965224599656,
+        "history_days": 1229,
+        "last_price": 511900.0,
+        "last_date": "2026-12-04"
       },
       "stale": false,
-      "suggested_weight": 0.1185
+      "suggested_weight": 0.1215
     },
     {
       "id": "5141312",
@@ -143,7 +143,7 @@
         "last_date": "2026-12-03"
       },
       "stale": false,
-      "suggested_weight": 0.0744
+      "suggested_weight": 0.0743
     },
     {
       "id": "5141775",
@@ -167,7 +167,7 @@
         "last_date": "2026-12-03"
       },
       "stale": false,
-      "suggested_weight": 0.0458
+      "suggested_weight": 0.0457
     }
   ]
 }
