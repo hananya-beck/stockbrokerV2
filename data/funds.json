@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T14:13:20.483006+00:00",
+  "generated_at": "2026-12-07T16:43:11.005762+00:00",
   "funds": [
     {
       "id": "1168723",
@@ -18,141 +18,141 @@
         "score_basis": "long_horizons",
         "risk_adjusted_score": 1.53921010576215,
         "volatility_blended": 0.29415501680677103,
-        "history_days": 1229,
+        "history_days": 1228,
         "last_price": 2000.0,
         "last_date": "2026-12-04"
       },
       "stale": false,
-      "suggested_weight": 0.2027
+      "suggested_weight": 0.2085
     },
     {
       "id": "5130604",
       "name_he": "MTF מחקה אינדקס תשתיות לאומיות ישראל",
       "name_en": "Infrastructure",
       "metrics": {
-        "return_1m": 0.11367132992235862,
-        "return_3m": 0.010321994287198155,
-        "return_6m": -0.10245393465786223,
-        "return_1y": 0.3852247441032488,
-        "volatility_1y": 0.24501950550676946,
-        "return_3y": 0.3701475886632546,
-        "volatility_3y": 0.2154726907140847,
+        "return_1m": 0.14658936630829644,
+        "return_3m": 0.011556764106050332,
+        "return_6m": -0.09273561349515125,
+        "return_1y": 0.37004559803577686,
+        "volatility_1y": 0.24465273799183834,
+        "return_3y": 0.3618809332952748,
+        "volatility_3y": 0.21514238284173248,
         "return_5y": null,
         "volatility_5y": null,
         "score_basis": "long_horizons",
-        "risk_adjusted_score": 1.480854404551717,
-        "volatility_blended": 0.22778386354437002,
+        "risk_adjusted_score": 1.4348411456659873,
+        "volatility_blended": 0.2274383641542766,
         "history_days": 1228,
-        "last_price": 311.26,
-        "last_date": "2026-12-03"
+        "last_price": 312.48,
+        "last_date": "2026-12-04"
       },
       "stale": false,
-      "suggested_weight": 0.1979
+      "suggested_weight": 0.1994
     },
     {
       "id": "5109889",
       "name_he": "MTF מחקה ת\"א 125",
       "name_en": "TASE 125",
       "metrics": {
-        "return_1m": 0.07048250876326256,
-        "return_3m": 0.009204222853087307,
-        "return_6m": -0.028523239181024396,
-        "return_1y": 0.22527398551310007,
-        "volatility_1y": 0.1949198789179375,
-        "return_3y": 0.34157398955712437,
-        "volatility_3y": 0.17162517799806604,
+        "return_1m": 0.10786199508168792,
+        "return_3m": 0.01548865132680155,
+        "return_6m": -0.03450251448214403,
+        "return_1y": 0.20673102424017387,
+        "volatility_1y": 0.1943867815694691,
+        "return_3y": 0.33120390024602986,
+        "volatility_3y": 0.17115226261203226,
         "return_5y": null,
         "volatility_5y": null,
         "score_basis": "long_horizons",
-        "risk_adjusted_score": 1.4210610221464457,
-        "volatility_blended": 0.18133130338134582,
+        "risk_adjusted_score": 1.3498886264618903,
+        "volatility_blended": 0.18083331217763093,
         "history_days": 1228,
-        "last_price": 455.03,
-        "last_date": "2026-12-03"
+        "last_price": 455.01,
+        "last_date": "2026-12-04"
       },
       "stale": false,
-      "suggested_weight": 0.1929
+      "suggested_weight": 0.1919
     },
     {
       "id": "5131081",
       "name_he": "הראל מחקה ת\"א טכנולוגיה",
       "name_en": "Technology TA",
       "metrics": {
-        "return_1m": 0.07913532044567173,
-        "return_3m": -0.011902166804726111,
-        "return_6m": -0.1553054302858634,
-        "return_1y": 0.26339260828362776,
-        "volatility_1y": 0.26569856304194195,
-        "return_3y": 0.30214456504816867,
-        "volatility_3y": 0.20684540951077232,
+        "return_1m": 0.13427014052107822,
+        "return_3m": 0.0032288026891944543,
+        "return_6m": -0.17744333635539444,
+        "return_1y": 0.23972452995190197,
+        "volatility_1y": 0.26503156085814,
+        "return_3y": 0.293973499504967,
+        "volatility_3y": 0.20656520895005373,
         "return_5y": null,
         "volatility_5y": null,
         "score_basis": "long_horizons",
-        "risk_adjusted_score": 1.0896075376109435,
-        "volatility_blended": 0.23136755681542634,
+        "risk_adjusted_score": 1.0312076651346902,
+        "volatility_blended": 0.23092618891175634,
         "history_days": 1228,
-        "last_price": 226.64,
-        "last_date": "2026-12-03"
+        "last_price": 226.82,
+        "last_date": "2026-12-04"
       },
       "stale": false,
-      "suggested_weight": 0.165
+      "suggested_weight": 0.1641
     },
     {
       "id": "1159243",
       "name_he": "ISHARES NASDAQ 100 UCITS ETF",
       "name_en": "Nasdaq 100 (unhedged, Barclays)",
       "metrics": {
-        "return_1m": 0.01668321747765633,
-        "return_3m": 0.013061547595487832,
-        "return_6m": 0.025030036043251824,
-        "return_1y": 0.10944950151712174,
-        "volatility_1y": 0.16399444707783536,
-        "return_3y": 0.15215207343184645,
-        "volatility_3y": 0.16536943344720145,
+        "return_1m": 0.013279678068410572,
+        "return_3m": -0.021185617103984478,
+        "return_6m": -0.001783944499504475,
+        "return_1y": 0.08184747583243834,
+        "volatility_1y": 0.16462498800739428,
+        "return_3y": 0.14577697521911093,
+        "volatility_3y": 0.16565690218298698,
         "return_5y": null,
         "volatility_5y": null,
         "score_basis": "long_horizons",
-        "risk_adjusted_score": 0.572064337799606,
-        "volatility_blended": 0.1647965224599656,
+        "risk_adjusted_score": 0.47839226232784965,
+        "volatility_blended": 0.1652269379431567,
         "history_days": 1229,
-        "last_price": 511900.0,
-        "last_date": "2026-12-04"
+        "last_price": 503600.0,
+        "last_date": "2026-12-07"
       },
       "stale": false,
-      "suggested_weight": 0.1215
+      "suggested_weight": 0.1157
     },
     {
       "id": "5141312",
       "name_he": "קסם KTF אינדקס בנקים ישראל",
       "name_en": "Banks",
       "metrics": {
-        "return_1m": -0.00978543854924141,
-        "return_3m": -0.055812360897106617,
-        "return_6m": 0.0462910263707077,
-        "return_1y": 0.04282877942705876,
-        "volatility_1y": 0.26033549632841785,
+        "return_1m": 0.016358595194085,
+        "return_3m": -0.06024611177576478,
+        "return_6m": 0.0581160396420668,
+        "return_1y": 0.0407912171114897,
+        "volatility_1y": 0.2603518804906642,
         "return_3y": null,
         "volatility_3y": null,
         "return_5y": null,
         "volatility_5y": null,
         "score_basis": "long_horizons",
-        "risk_adjusted_score": 0.01086589983676373,
-        "volatility_blended": 0.26033549632841785,
-        "history_days": 269,
-        "last_price": 110.3,
-        "last_date": "2026-12-03"
+        "risk_adjusted_score": 0.003039029754648029,
+        "volatility_blended": 0.2603518804906642,
+        "history_days": 270,
+        "last_price": 109.97,
+        "last_date": "2026-12-04"
       },
       "stale": false,
-      "suggested_weight": 0.0743
+      "suggested_weight": 0.0742
     },
     {
       "id": "5141775",
       "name_he": "הראל מחקה ת\"א בטחוניות",
       "name_en": "Israel Defense Forces (TA Defense index)",
       "metrics": {
-        "return_1m": 0.06266820453671662,
-        "return_3m": -0.03176085941148998,
-        "return_6m": -0.22886636287547657,
+        "return_1m": 0.15393103448275847,
+        "return_3m": -0.01830556207463041,
+        "return_6m": -0.21497607206530922,
         "return_1y": null,
         "volatility_1y": null,
         "return_3y": null,
@@ -160,14 +160,14 @@
         "return_5y": null,
         "volatility_5y": null,
         "score_basis": "partial_history",
-        "risk_adjusted_score": -0.32849610456909495,
+        "risk_adjusted_score": -0.31638045660374936,
         "volatility_blended": null,
-        "history_days": 229,
-        "last_price": 82.92,
-        "last_date": "2026-12-03"
+        "history_days": 230,
+        "last_price": 83.66,
+        "last_date": "2026-12-04"
       },
       "stale": false,
-      "suggested_weight": 0.0457
+      "suggested_weight": 0.0462
     }
   ]
 }
