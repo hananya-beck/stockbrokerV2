@@ -1,7 +1,7 @@
 ---
 name: horizon-debater
 description: Debates how stockbrokerV2 weights the 1y, 3y and 5y return windows in the suggested-weight score. Defends one assigned position, tries to refute the other teammates, and reports to the lead. Read-only; it never edits.
-tools: Read, Grep, Glob
+tools: Read, Grep, Glob, SendMessage
 model: haiku
 effort: medium
 maxTurns: 20
