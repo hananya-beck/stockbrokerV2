@@ -1,0 +1,52 @@
+# Exercise 10: Save it as a command, with a skeptic
+
+**Goal:** The workflow becomes part of the repo, and stops believing its own first answer.
+
+**Status: partly done.** The saved workflow runs, has named phases and a skeptic stage, and `node` fails on it as expected.
+Two points are not met: the look-alike was not flagged, so the skeptic had nothing to refute, and the command was not
+checked in a fresh session.
+
+## What was saved
+- `.claude/workflows/policy-skeptic.js`, a workflow with two phases: `Review` and `Refute`.
+- `Review`: five agents, one per file (`index.html`, `src/lib/csv.js`, `formatting.js`, `i18n.js`, `refresh.js`). Each
+  one applies `.claude/agents/policy-reviewer.md`, which is the read-only reviewer from exercise 5. It is given as
+  instructions inside the prompt, not as a named agent type, because I did not confirm that `agent()` takes one.
+- `Refute`: one skeptic per finding, with `pipeline`, so each finding goes to its skeptic as soon as its file's review
+  finishes.
+
+## Plain node
+`node .claude/workflows/policy-skeptic.js` fails with `SyntaxError: Illegal return statement`. The top-level
+`return results.filter(...)` is not allowed in an ES module. Even without that line, `pipeline` and `agent` are not
+imports: the Workflow runtime supplies them, so a plain `node` run has no such functions.
+
+## The run
+- Run ID: `wf_1d407b72-e65`, task `wl51lamwx`.
+- Agents: 10 (5 review, 5 refute). No errors, no empty results.
+- Tokens: 1,033,425. Tool uses: 30. Duration: about 45 seconds.
+- The count of 10 sits on the guideline limit for this session (fewer than 10), because the planted file produced
+  five findings and each got a skeptic.
+
+## The plant
+- `index.html` line 33: `color: var(--muted);` changed to `color: #888888;` in the `.lang-switch button` rule.
+- Reverted by hand after the run. `git status` shows only the new workflow file.
+- The run was on the main working tree, not a worktree, because the workflow reads its files from the session's
+  working directory.
+
+## Results
+- **Real violation, confirmed:** `index.html` line 33, `#888888`. The skeptic confirmed it.
+- **Look-alike, not reproduced:** `background: transparent;` on line 32 was not flagged this time, so there was no
+  look-alike to refute. The task's second half is not met.
+- **Other findings, all from the reviewer, not planted:**
+  - Lines 275, 327, 363 and 371: the reviewer flagged visible glyphs and punctuation (`▲`/`▼`, parentheses, `%`, ` · `)
+    as untranslated text. The skeptic refuted three (parentheses, `%`, separator) and confirmed the arrows.
+    I did not judge the arrows myself; they are a borderline case of the i18n rule.
+  - The reviewer cited "rule 4" and "rule 5", but `AGENTS.md` does not number its rules, so the skeptic had to match
+    them by wording. That is a weakness of the saved prompt, not a result.
+
+## Not done
+- The command was not checked in a fresh session, so "appears in a fresh session" is unverified.
+- No look-alike case was tested, so the skeptic was not shown to refute a false positive.
+
+## Would change
+- Give the reviewer prompt the rule text directly, not "rule N", so the skeptic and reviewer agree on what a rule is.
+- Add `transparent` and other CSS keywords to the reviewer's exclusions, so the look-alike is tested on purpose.
