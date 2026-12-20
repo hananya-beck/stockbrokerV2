@@ -2,8 +2,8 @@
 
 **Goal:** A feature ships while you do something else.
 
-**Status: partly done.** The feature was built under a goal and the check is green. The UI wiring and
-the audit-log check were not done, and the commits are not on `main` yet.
+**Status: partly done.** The feature was built under a goal, is wired into the page, and the check is green.
+The page was not checked in a browser, and the audit-log check was not done. The commits are on `main`, not pushed.
 
 ## The feature
 `formatIls(amount)` in `src/lib/formatting.js`: returns the shekel sign, comma thousands separators and
@@ -27,13 +27,16 @@ whole shekels, and the dash for `null` or `undefined`.
 - `git diff --name-only 376b664 -- tests/` prints nothing, so the test file is unchanged.
 
 ## Where the commits are
-The three commits (`4fb881a`, `376b664`, `7f27dca`) are in a detached worktree at
-`C:\Users\Hananya\AppData\Local\Temp\claude\s\334611604388\scratchpad\ex5-wt-1797768811`. They are not on
-`main`, and nothing was pushed. Putting them on `main` needs a decision, because the red commit would make
-`main` red for a while.
+The three feature commits were cherry-picked onto `main` as `c3c0cf2`, `bdf0b3e` and `856e67a`, in their
+original order. Nothing was pushed. The red commit `c3c0cf2` was red only between that commit and `bdf0b3e`.
+
+## UI wiring
+`index.html` now uses `formatIls` for the table amount cell and the summary total. The page previously used
+`toLocaleString` with the page locale. `formatIls` formats with `en-US` grouping, so Hebrew mode shows the same
+commas as before; the Hebrew digits are not changed.
 
 ## Done when
-- [ ] The feature works in the browser. Not done: `formatIls` is a library function, and no UI uses it yet.
+- [ ] The feature works in the browser. The page uses `formatIls` now, but it was not opened in a browser.
 - [x] The check is green (exit 0, 61 pass, 0 fail).
 - [x] The test file is unchanged since the commit it was last changed in (`git diff` is empty).
 - [ ] The audit log shows what ran while you were gone. Not checked.

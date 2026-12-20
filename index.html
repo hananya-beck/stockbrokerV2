@@ -210,7 +210,7 @@
 </div>
 
 <script type="module">
-import { buildFundRowViewModel, formatRelativeTime, summarizeAllocation } from './src/lib/formatting.js';
+import { buildFundRowViewModel, formatIls, formatRelativeTime, summarizeAllocation } from './src/lib/formatting.js';
 import { buildFundsCsv } from './src/lib/csv.js';
 import { describeApiError, describeRunState, dispatchedRunId, dispatchedRunsQuery, isPastDeadline, pickDispatchedRun } from './src/lib/refresh.js';
 import { DIRECTION, LOCALE, resolveLang, t, withLang } from './src/lib/i18n.js';
@@ -362,13 +362,13 @@ function render() {
         <div class="weight-bar-wrap"><div class="weight-bar" style="width:${row.weightPct}%"></div></div>
         ${row.weightPct}%
       </td>
-      <td class="nis">₪${row.amount.toLocaleString(LOCALE[lang])}</td>
+      <td class="nis">${formatIls(row.amount)}</td>
     `;
     tbody.appendChild(tr);
   }
   const s = summarizeAllocation(data.funds, amount);
   document.getElementById('fundsSummary').textContent =
-    `${t(lang, 'summaryTotal')}: ₪${s.totalAmount.toLocaleString(LOCALE[lang])} · ${s.fundCount} ${t(lang, 'summaryFunds')} · ${t(lang, 'summaryScore')}: ${s.weightedScore.text}`;
+    `${t(lang, 'summaryTotal')}: ${formatIls(s.totalAmount)} ·${s.fundCount} ${t(lang, 'summaryFunds')} · ${t(lang, 'summaryScore')}: ${s.weightedScore.text}`;
 }
 
 amountInput.addEventListener('input', render);
