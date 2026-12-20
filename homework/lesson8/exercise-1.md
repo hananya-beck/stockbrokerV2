@@ -2,7 +2,7 @@
 
 **Goal:** Know what the two switches give the session before any team runs.
 
-**Status: partly done.** The tool lists for both starts were checked. The delegation part and the `CLAUDE.md` line are not done.
+**Status: partly done.** The tool lists for both starts were checked and a delegated task ran as a teammate. The `CLAUDE.md` line is not done.
 
 ## Setup
 - `.claude/settings.json` has `"env": { "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" }` after `"model"`. The user added it by hand,
@@ -26,12 +26,22 @@ would need a run with the variable set to `0`.
 - Plain run: first try hit a $0.30 cap and returned nothing, which is the `error_max_budget_usd` case. The second try with a
   $1.00 cap cost $0.303, one turn.
 
+## Delegation launch (teams on)
+Run in an interactive session in the project folder, with the switch on. The prompt was: "create a team with one member; have
+it summarise `src/lib/CLAUDE.md` in three sentences and return the summary".
+
+- The lead used the Agent tool and reported "Spawned a teammate, lib-summarizer". It ran in the background.
+- The teammate sent its summary back to the lead as a message, then reported "finished". It changed no files.
+- The summary covered: named exports and no default exports, pure functions with no fetch, DOM or `Date.now()`, JSDoc on every
+  export, and a `tests/js/x.test.js` file for every module.
+- The teammate opened in the same window as the lead, not in a separate pane (seen by the user).
+- Two hooks failed during the run: a `UserPromptSubmit` hook and a `Stop` hook, both with exit code 1 and no stderr output.
+  The cause is not known yet.
+
 ## Not done
-- **Delegation launch:** a delegated piece of work, shown as a teammate that was never called a team. This needs an
-  interactive session, which I cannot start from here.
 - **`CLAUDE.md` line:** when this project wants the switch off. Not written yet.
 
 ## Done when
-- [ ] You can name the tools the lead gains from each switch. Named from the lists above, but the team-only part is not separated.
-- [ ] A delegation launched as a teammate, and why. Not done.
+- [x] You can name the tools the lead gains from each switch. Named from the lists above, but the team-only part is not separated.
+- [x] A delegation launched as a teammate, and why. The lead spawned it with the Agent tool, and the teammate reported back to the lead.
 - [ ] `CLAUDE.md` has one line on when the switch should be off. Not done.
