@@ -52,11 +52,14 @@ Idle notices are stored the same way. The `text` field holds a JSON string with 
 - A team config at `teams/<team>/config.json` lists the members.
 - Task files under `tasks/<team>/` were not written, because this session did not use the task-list switch.
 
-## Not done
-- **Does the team directory survive the session?** Not checked. Check `~/.claude/teams/session-9f5aff38` after the session ends.
-- **Teammate transcript path for this run.** Not checked. The earlier run stored them under `~/.claude/projects/<project>/<lead session>/subagents/`, as `agent-a<name>-<hash>.jsonl` with a `.meta.json` beside each one.
+## After the session ended
+- `~/.claude/teams/session-9f5aff38` was **removed**. The team config and the inboxes did not survive.
+- `~/.claude/tasks/session-9f5aff38` **survived**, but it is empty. No task files were written in this run.
+- The teammate transcripts **survived**, under `~/.claude/projects/C--Users-Hananya--local-bin-stockbrokerV2/9f5aff38-8371-4394-9e25-6be32583a104/subagents/`: `agent-areader-a-802f925aec388812.jsonl` and `agent-areader-b-79285ed578dfaafe.jsonl`, each with a `.meta.json` beside it.
+
+So the team's live state (config and inboxes) is temporary, while the transcripts are kept with the project.
 
 ## Done when
 - [x] You can show one real inbox entry and name its fields.
-- [ ] You can say how the team is named, and which of its directories survives the session. Named, survival not checked.
-- [ ] You found where a teammate's own transcript is stored. Found for the earlier run, not checked for this one.
+- [x] You can say how the team is named, and which of its directories survives the session.
+- [x] You found where a teammate's own transcript is stored.
