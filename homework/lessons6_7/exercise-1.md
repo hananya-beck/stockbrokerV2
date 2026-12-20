@@ -23,7 +23,7 @@
   storage): exit `1`, printed as `planted.js:3 [rule] …`.
 - **This repo:** exit `1` with a real finding, `package.json:15`, which declares runtime
   `dependencies` that `AGENTS.md` forbids.
-- **Budget too low:** exit `2` with `error_max_budget_usd`. The cut-short path works live.
+- **Budget too low:** exit `2` with `error_max_budget_usd`. **Turn limit too low** (`--max-turns 1`): exit `2` with `error_max_turns`. Both cut-short paths work live.
 
 ## Earlier runs and what they showed
 - The first run failed on an expired headless login. `claude auth login` fixed it.
@@ -37,4 +37,4 @@
 - [x] With a planted violation it exits non-zero and prints file and line.
 - [x] The script reads the validated object and never searches the prose.
 - [x] With the budget too low it reports the run was cut short (`error_max_budget_usd`, exit 2).
-- [ ] With the turn limit too low it reports cut short. Not yet run live (the budget path is confirmed).
+- [x] With the turn limit too low it reports cut short (`--max-turns 1` gave `error_max_turns`, exit 2).
