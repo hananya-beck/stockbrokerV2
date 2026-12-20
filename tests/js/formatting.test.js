@@ -9,6 +9,7 @@ import {
   buildFundRowViewModel,
   formatRelativeTime,
   summarizeAllocation,
+  formatIls,
 } from '../../src/lib/formatting.js';
 
 test('formatPercent formats a positive fraction with a pos sign', () => {
