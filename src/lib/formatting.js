@@ -141,6 +141,17 @@ export function buildFundRowViewModel(fund, amount) {
   };
 }
 
+/**
+ * @param {number | null | undefined} amount - Amount in shekels.
+ * @returns {string} e.g. "₪125,000", or "—" when the amount is unknown.
+ */
+export function formatIls(amount) {
+  if (amount === null || amount === undefined) {
+    return '—';
+  }
+  return `₪${Math.round(amount).toLocaleString('en-US')}`;
+}
+
 const RELATIVE_UNITS = /** @type {const} */ ([
   ['year', 365 * 24 * 60 * 60],
   ['month', 30 * 24 * 60 * 60],
