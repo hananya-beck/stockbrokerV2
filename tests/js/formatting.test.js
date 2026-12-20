@@ -147,3 +147,17 @@ test('summarizeAllocation skips funds with no score', () => {
 test('summarizeAllocation shows "—" when no fund has a score', () => {
   assert.equal(summarizeAllocation([fundWith(1, null)], 100).weightedScore.text, '—');
 });
+
+test('formatIls groups thousands and prefixes the shekel sign', () => {
+  assert.equal(formatIls(125000), '₪125,000');
+  assert.equal(formatIls(999), '₪999');
+});
+
+test('formatIls rounds to whole shekels', () => {
+  assert.equal(formatIls(1234.6), '₪1,235');
+});
+
+test('formatIls returns — for unknown values', () => {
+  assert.equal(formatIls(null), '—');
+  assert.equal(formatIls(undefined), '—');
+});
