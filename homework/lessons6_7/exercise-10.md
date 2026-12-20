@@ -53,6 +53,26 @@ imports: the Workflow runtime supplies them, so a plain `node` run has no such f
 - Result: the look-alike still has not been refuted. Across two runs the reviewer skipped it both times. This is not
   a deterministic result, but it is the observed behaviour so far.
 
+## Third run, with the reviewer told to report colour keywords
+- The reviewer prompt now also reports colour keywords (`transparent`, `inherit`, `currentColor`) as rule-4 findings,
+  for the skeptic to judge. The plant (`#888888`) was applied again. The plant was reverted afterwards.
+- Run ID: `wf_c4aab520-942`, task `wf6p8ni0o`. Agents: 12 (5 review, 7 refute). That is above the session's
+  guideline of fewer than 10 agents. The guideline was not checked before this run.
+  Tokens: 1,236,643. Tool uses: 34. Duration: about 50 seconds.
+- Verdicts:
+  - `#888888` (line 33): confirmed, the real violation.
+  - `transparent` (line 32): **confirmed**, not refuted. The skeptic argued that `transparent` is a `<color>` value
+    (`rgba(0,0,0,0)`), not a non-colour keyword like `none`, and that it is a weak violation. So the look-alike was
+    judged a real but minor case, not a false positive. The exercise accepts "refuted, or you can say why not";
+    this is the second branch.
+  - `inherit` (line 74): refuted. It is a global keyword that takes the parent's colour, so it is a true false positive.
+  - `▲`/`▼` (line 275), parentheses (line 326), `%` (line 363), separators (line 371): refuted. Each was judged not
+    to be a colour and not translatable text. The skeptic also said the cited "rule 5" does not match
+    `AGENTS.md`, because Policy item 5 is about `funds.json`.
+- So the look-alike check worked as the exercise intends, but the outcome differs from my expectation: the skeptic
+  did not treat `transparent` as a false positive. Whether it should be one is a team decision about what counts as a
+  colour value.
+
 ## Not done
 - The command was not checked in a fresh session, so "appears in a fresh session" is unverified.
 - No look-alike case was tested, so the skeptic was not shown to refute a false positive.

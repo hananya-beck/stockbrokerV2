@@ -39,7 +39,7 @@ const results = await pipeline(
   FILES,
   file =>
     agent(
-      `Act as the policy-reviewer defined in .claude/agents/policy-reviewer.md and check ${file} against its rules only. Read-only: use Read, Grep and Glob. Return each finding with its line number and the rule it breaks. Return an empty findings array if there are none.`,
+      `Act as the policy-reviewer defined in .claude/agents/policy-reviewer.md and check ${file} against its rules only. Read-only: use Read, Grep and Glob. Return each finding with its line number and the rule it breaks. Also report every CSS colour keyword used as a colour value (for example transparent, inherit, currentColor) as a finding under rule 4, so that the skeptic can judge it; do not decide those yourself. Return an empty findings array if there are none.`,
       { label: `review:${file}`, phase: 'Review', schema: REVIEW_SCHEMA }
     ),
   (review, file) =>
