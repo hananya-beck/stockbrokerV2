@@ -43,6 +43,16 @@ imports: the Workflow runtime supplies them, so a plain `node` run has no such f
   - The reviewer cited "rule 4" and "rule 5", but `AGENTS.md` does not number its rules, so the skeptic had to match
     them by wording. That is a weakness of the saved prompt, not a result.
 
+## Second run, with the look-alike still in place
+- Run ID: `wf_f2c32c68-f43`, task `w08ptzy7g`. The plant (`#888888`) was applied again, and the `transparent` line was
+  left as it was.
+- Agents: 8 (5 review, 3 refute). No errors. Tokens: 831,217. Tool uses: 22. Duration: about 37 seconds.
+- The reviewer flagged the plant (line 33, confirmed) and two borderline punctuation cases (lines 327 and 371, both
+  confirmed by the skeptic). It did **not** flag `transparent` on line 32, so no skeptic ran on the look-alike.
+- The plant was reverted, and `git status` is clean.
+- Result: the look-alike still has not been refuted. Across two runs the reviewer skipped it both times. This is not
+  a deterministic result, but it is the observed behaviour so far.
+
 ## Not done
 - The command was not checked in a fresh session, so "appears in a fresh session" is unverified.
 - No look-alike case was tested, so the skeptic was not shown to refute a false positive.
