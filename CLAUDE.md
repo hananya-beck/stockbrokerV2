@@ -24,3 +24,5 @@ Measured on this repo (homework exercises 1–10). Try the first row that fits; 
 | One goal that a printed proof can settle | `/goal` | 1 turn, about 1.3k tokens, achieved (exercise 5) | No output can prove the condition: an unjudgeable goal ran to its turn limit (exercise 4) |
 | Watch something on a timer and report | `/loop` on a fixed interval | 290 assistant turns in the exercise 8 session, about 37.6M cache-read tokens; every tick resends the session | The watched thing changes rarely, or the session is long and the interval short |
 | The same question for every file | Workflow | 5 agents, 520,923 tokens, 12.7 s (exercise 9); 8–12 agents, 0.83–1.24M tokens (exercise 10) | One search answers it: the colour check was redone with one Grep call and 0 subagent tokens |
+
+Agent teams (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` in `.claude/settings.json`) stay on only for work that splits into independent pieces; for one read or one edit, turn it off, because a teammate runs in the same window and spends its own tokens (exercise 1).

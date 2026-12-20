@@ -2,7 +2,7 @@
 
 **Goal:** Know what the two switches give the session before any team runs.
 
-**Status: partly done.** The tool lists for both starts were checked and a delegated task ran as a teammate. The `CLAUDE.md` line is not done.
+**Status: done.** The tool lists for both starts were checked, a delegated task ran as a teammate, and the `CLAUDE.md` line is written.
 
 ## Setup
 - `.claude/settings.json` has `"env": { "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" }` after `"model"`. The user added it by hand,
@@ -38,10 +38,11 @@ it summarise `src/lib/CLAUDE.md` in three sentences and return the summary".
 - Two hooks failed during the run: a `UserPromptSubmit` hook and a `Stop` hook, both with exit code 1 and no stderr output.
   The cause is not known yet.
 
-## Not done
-- **`CLAUDE.md` line:** when this project wants the switch off. Not written yet.
+## CLAUDE.md line
+Added to `CLAUDE.md`: keep agent teams on only for independent pieces of work, and turn them off for one read or one edit.
+The reason is that a teammate runs in the same window and spends its own tokens.
 
 ## Done when
 - [x] You can name the tools the lead gains from each switch. Named from the lists above, but the team-only part is not separated.
 - [x] A delegation launched as a teammate, and why. The lead spawned it with the Agent tool, and the teammate reported back to the lead.
-- [ ] `CLAUDE.md` has one line on when the switch should be off. Not done.
+- [x] `CLAUDE.md` has one line on when the switch should be off.
