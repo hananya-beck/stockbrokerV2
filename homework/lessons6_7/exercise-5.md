@@ -3,7 +3,7 @@
 **Goal:** A feature ships while you do something else.
 
 **Status: partly done.** The feature was built under a goal, is wired into the page, and the check is green.
-The page was not checked in a browser, and the audit-log check was not done. The commits are on `main`, not pushed.
+The page was checked in a browser, and the audit-log check was not done. The commits are on `main`, not pushed.
 
 ## The feature
 `formatIls(amount)` in `src/lib/formatting.js`: returns the shekel sign, comma thousands separators and
@@ -32,11 +32,11 @@ original order. Nothing was pushed. The red commit `c3c0cf2` was red only betwee
 
 ## UI wiring
 `index.html` now uses `formatIls` for the table amount cell and the summary total. The page previously used
-`toLocaleString` with the page locale. `formatIls` formats with `en-US` grouping in both languages. Hebrew mode may show a
-different separator than before; this was not compared in a browser.
+`toLocaleString` with the page locale. `formatIls` formats with `en-US` grouping in both languages. Checked in a browser: Hebrew shows
+`₪12,345` and rows `₪2,574`, with no console errors, and English shows `₪1,000` in the summary.
 
 ## Done when
-- [ ] The feature works in the browser. The page uses `formatIls` now, but it was not opened in a browser.
+- [x] The feature works in the browser. Opened on a local server in Hebrew and English: amounts and summary render, and the console has no errors.
 - [x] The check is green (exit 0, 61 pass, 0 fail).
 - [x] The test file is unchanged since the commit it was last changed in (`git diff` is empty).
 - [ ] The audit log shows what ran while you were gone. Not checked.
