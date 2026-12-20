@@ -717,7 +717,7 @@ def _lines_naming(path, needle):
 
 
 @pytest.mark.parametrize(
-    "path", [".github/workflows/update-data.yml", ".claude/skills/add-fund/SKILL.md"]
+    "path", [".github/workflows/update-data.yml", ".claude/commands/add-fund.md"]
 )
 def test_every_line_staging_funds_json_also_stages_nav_history(path):
     lines = _lines_naming(path, "data/funds.json")
