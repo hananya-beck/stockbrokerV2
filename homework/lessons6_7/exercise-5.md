@@ -32,8 +32,8 @@ original order. Nothing was pushed. The red commit `c3c0cf2` was red only betwee
 
 ## UI wiring
 `index.html` now uses `formatIls` for the table amount cell and the summary total. The page previously used
-`toLocaleString` with the page locale. `formatIls` formats with `en-US` grouping, so Hebrew mode shows the same
-commas as before; the Hebrew digits are not changed.
+`toLocaleString` with the page locale. `formatIls` formats with `en-US` grouping in both languages. Hebrew mode may show a
+different separator than before; this was not compared in a browser.
 
 ## Done when
 - [ ] The feature works in the browser. The page uses `formatIls` now, but it was not opened in a browser.
