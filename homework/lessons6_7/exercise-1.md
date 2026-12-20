@@ -30,6 +30,11 @@
   `error_max_budget_usd` both times. It was never reported clean, so the clean-tree check is not
   passed. The cost per run is higher than the tiny repo suggests. The cause is not yet known.
 
+- **Clean scratch repo, budget $5, one direct run:** `error_max_budget_usd` after 8 turns, cost
+  `$11.89`, no structured output. The cap overshot by about 2.4x. Input was almost all cache reads
+  (3.8M tokens), so each turn re-reads a very large context. The cause is the global Claude setup
+  that every headless run loads, not the repo. Running more budget is not a fix.
+
 ## Not done yet
 - **Clean-tree exit 0.** Needs a run that completes within budget. Open question: why a tiny repo
   hits $3. The likely cause is the global Claude config loaded into every headless run.
