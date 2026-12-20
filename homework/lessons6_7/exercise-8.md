@@ -26,6 +26,10 @@ tick reported green. The fix was not done in one clean pass: an earlier manual r
 ## Checked independently
 - In the worktree, `git status` is clean. `git diff --ignore-cr-at-eol` is empty, and `npm run check` exits 0 with 61 passing.
 
+## Cleanup
+- Stopped session `ae5c22a2` after the check. Its one-minute scheduled job (`66e06b1b`) was session-only, so it ended with
+  the session. No further tick lines appeared afterwards.
+
 ## Not explained
 - The goal session said the planted `?? 2` line "came back" after the earlier reverts, and that it did not find what
   re-applied it. I did not find a cause: the file was clean when I checked afterwards. Treat this as unexplained.
