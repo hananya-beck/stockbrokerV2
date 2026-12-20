@@ -73,8 +73,12 @@ imports: the Workflow runtime supplies them, so a plain `node` run has no such f
   did not treat `transparent` as a false positive. Whether it should be one is a team decision about what counts as a
   colour value.
 
+## Fresh session check
+- A new headless session in the repo (`claude -p`, project settings only, no tools) listed `policy-skeptic` among its
+  invocable commands. The check cost about $0.01 and ran no workflow.
+- Not checked: that its phases show by name while it runs. That needs a full run, which I did not repeat for this check.
+
 ## Not done
-- The command was not checked in a fresh session, so "appears in a fresh session" is unverified.
 - No look-alike case was tested, so the skeptic was not shown to refute a false positive.
 
 ## Would change
