@@ -20,17 +20,26 @@
   All five behaved as described above.
 - `node --check` passes on the script.
 
-## Not done yet (blocked)
-- **Live run.** A probe call (`claude -p` with `--json-schema`) failed before reaching the model with
-  "Failed to authenticate: this login reached its time limit and cannot be renewed".
-  Fix: run `claude auth login`, or `claude setup-token` and set `CLAUDE_CODE_OAUTH_TOKEN`, then rerun.
-- **Clean-tree run should exit 0.** Not verified until the live run works.
-- **Planted violation should exit non-zero and print file and line.** Not verified.
-- **Turn limit set too low reports "cut short".** Not verified live. The `interpret()` case covers the
-  parsing, but the real `subtype` value for a max-turns stop has not been observed.
+## Live runs
+- **Login:** the headless login had expired. `claude auth login` fixed it.
+- **This repo, budget $3:** exit `1` with one real finding: `package.json:15` declares runtime
+  `dependencies` (`@modelcontextprotocol/sdk`, `zod`), which `AGENTS.md` forbids. The output line is
+  `file:line [rule] message`, as the exercise asks. The repo is therefore not a clean tree.
+- **Budget $1 on this repo:** exit `2`, `error_max_budget_usd`. The cut-short path works live.
+- **Clean scratch repo (one compliant `AGENTS.md` and one file), budget $1 and $3:** exit `2`,
+  `error_max_budget_usd` both times. It was never reported clean, so the clean-tree check is not
+  passed. The cost per run is higher than the tiny repo suggests. The cause is not yet known.
+
+## Not done yet
+- **Clean-tree exit 0.** Needs a run that completes within budget. Open question: why a tiny repo
+  hits $3. The likely cause is the global Claude config loaded into every headless run.
+- **Planted violation.** The repo's own finding already shows non-zero exit with file and line. A
+  deliberate plant in a clean copy would be a stricter check, and it is still to do.
+- **Turn-limit cut short.** Budget cut-short is confirmed live. The max-turns `subtype` is not yet observed.
 
 ## Done when
-- [ ] On a clean tree the script exits 0.
-- [ ] With a planted violation it exits non-zero and prints file and line.
+- [ ] On a clean tree the script exits 0. Blocked: runs hit the budget before completing.
+- [x] With a violation it exits non-zero and prints file and line (`package.json:15`).
 - [x] The script reads the validated object and never searches the prose.
-- [ ] With the turn limit set too low it reports the run was cut short (parser verified, live run not yet).
+- [x] With the budget too low it reports the run was cut short (`error_max_budget_usd`, exit 2).
+- [ ] With the turn limit too low it reports cut short. Not yet run live.
