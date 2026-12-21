@@ -4,7 +4,8 @@ A small static dashboard for a monthly קרן השתלמות (capital investment
 tracks 7 TASE-listed index funds/ETFs, ranks them by a risk-adjusted score blended
 across 1/3/5-year windows (annualized return minus a risk-free rate, ÷ annualized volatility, weighted
 25%/35%/40% toward the longer, less noisy windows), and suggests how to split that
-month's deposit across them.
+month's deposit across them. The 5-year window is not reached yet by the data source
+(see Caveats), so today the score uses the 1- and 3-year windows only.
 
 Live site: https://hananya-beck.github.io/stockbrokerV2/
 
@@ -79,6 +80,13 @@ Edit `data/funds_config.json` to add/remove/rename funds.
 - Data comes from an undocumented internal endpoint on bizportal.co.il, scraped
   without an official API — it can break if the site changes, and this is a
   gray area relative to their terms of service.
+- bizportal returns about 4.9 years of history, and the 5-year window needs 5.0 years.
+  So no fund has a 5-year window today, the 40% weight is unused, and the 1-year and
+  3-year weights are renormalised (about 42% and 58%). Fixing this needs another data
+  source or endpoint, and changing the window changes every score.
+- The risk-free rate defaults to 4% a year (`DEFAULT_RISK_FREE_RATE` in
+  `scripts/fetch_data.py`). A run can override it with `risk_free_rate` in
+  `data/funds_config.json`.
 - The repo and site are public, so this fund list is publicly visible.
 - This is **not financial advice**. It's a simple momentum/volatility heuristic over
   recent history, not a prediction of future performance. Always sanity-check the
@@ -91,6 +99,15 @@ python scripts/fetch_data.py   # regenerates data/funds.json
 python -m http.server          # serve index.html locally
 ```
 
+Tests and checks:
+
+```bash
+npm run check                  # typecheck, lint and the JS tests (run before a front-end commit)
+python -m pytest tests -q      # the Python tests
+```
+
+The repo has no build step. GitHub Pages serves the committed files as they are.
+
 ### Claude Code setup
 
 1. Run `npm ci` once. It installs what the `stockbroker` MCP server needs
@@ -100,3 +117,12 @@ python -m http.server          # serve index.html locally
 
 `STOCKBROKER_DATA_PATH` defaults to `data/funds.json` in `.mcp.json`. Set it only
 to point the server at another data file.
+
+## Course work
+
+The repo also holds the write-ups for the course exercises:
+
+- `homework/lessonN/exercise-M.md`: one write-up per exercise, with its goal, what was
+  done, and the "Done when" checklist.
+- `prompts/`: the prompts and briefs used for development.
+- `.claude/`: the agent, rule, hook and command files the homework built.
