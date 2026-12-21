@@ -37,6 +37,10 @@ test('escapeCsvField quotes commas and newlines', () => {
   assert.equal(escapeCsvField('a\rb'), '"a\rb"');
 });
 
+test('escapeCsvField leaves tabs unquoted', () => {
+  assert.equal(escapeCsvField('a\tb'), 'a\tb');
+});
+
 test('escapeCsvField doubles embedded quotes', () => {
   assert.equal(escapeCsvField('MTF מחקה ת"א 125'), '"MTF מחקה ת""א 125"');
 });

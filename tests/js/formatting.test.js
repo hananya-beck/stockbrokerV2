@@ -177,6 +177,13 @@ test('formatHistoryYears defaults to he and tolerates an unknown lang', () => {
   assert.deepEqual(formatHistoryYears(4.9, 'xx'), { text: '4.9', sign: null });
 });
 
+for (const lang of ['he', 'en']) {
+  test(`formatHistoryYears renders zero as 0.0 and not as unknown (${lang})`, () => {
+    assert.deepEqual(formatHistoryYears(0, lang), { text: '0.0', sign: null });
+    assert.notDeepEqual(formatHistoryYears(0, lang), formatHistoryYears(null, lang));
+  });
+}
+
 test('formatHistoryYears treats null, undefined and NaN as unknown', () => {
   for (const lang of ['he', 'en']) {
     assert.deepEqual(formatHistoryYears(null, lang), { text: '—', sign: null });
