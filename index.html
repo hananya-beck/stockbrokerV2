@@ -182,6 +182,7 @@
             <th><button type="button" class="col-sort" data-sort="colVol3y"><span id="colVol3y"></span><span class="sort-indicator" data-sort-indicator="colVol3y"></span></button></th>
             <th><button type="button" class="col-sort" data-sort="colVol5y"><span id="colVol5y"></span><span class="sort-indicator" data-sort-indicator="colVol5y"></span></button></th>
             <th><button type="button" class="col-sort" data-sort="colVolBlended"><span id="colVolBlended"></span><span class="sort-indicator" data-sort-indicator="colVolBlended"></span></button></th>
+            <th><button type="button" class="col-sort" data-sort="colHistory"><span id="colHistory"></span><span class="sort-indicator" data-sort-indicator="colHistory"></span></button></th>
             <th><button type="button" class="col-sort" data-sort="colScore"><span id="colScore"></span><span class="sort-indicator" data-sort-indicator="colScore"></span></button></th>
             <th><button type="button" class="col-sort" data-sort="colWeight"><span id="colWeight"></span><span class="sort-indicator" data-sort-indicator="colWeight"></span></button></th>
             <th><button type="button" class="col-sort" data-sort="colAmount"><span id="colAmount"></span><span class="sort-indicator" data-sort-indicator="colAmount"></span></button></th>
@@ -189,7 +190,7 @@
         </thead>
         <tbody id="fundsBody"></tbody>
         <tfoot>
-          <tr class="summary"><td colspan="14" id="fundsSummary"></td></tr>
+          <tr class="summary"><td colspan="15" id="fundsSummary"></td></tr>
         </tfoot>
       </table>
     </div>
@@ -210,7 +211,7 @@
 </div>
 
 <script type="module">
-import { buildFundRowViewModel, formatIls, formatRelativeTime, summarizeAllocation } from './src/lib/formatting.js';
+import { buildFundRowViewModel, formatHistoryYears, formatIls, formatRelativeTime, summarizeAllocation } from './src/lib/formatting.js';
 import { buildFundsCsv } from './src/lib/csv.js';
 import { describeApiError, describeRunState, dispatchedRunId, dispatchedRunsQuery, isPastDeadline, pickDispatchedRun } from './src/lib/refresh.js';
 import { DIRECTION, LOCALE, resolveLang, t, withLang } from './src/lib/i18n.js';
@@ -243,6 +244,7 @@ const SORT_ACCESSORS = {
   colVol3y: f => f.metrics.volatility_3y,
   colVol5y: f => f.metrics.volatility_5y,
   colVolBlended: f => f.metrics.volatility_blended,
+  colHistory: f => f.metrics.history_years,
   colScore: f => f.metrics.risk_adjusted_score,
   colWeight: f => f.suggested_weight,
   colAmount: f => f.suggested_weight,
@@ -293,7 +295,7 @@ function applyStaticText() {
   for (const id of [
     'heading', 'subheading', 'amountLabel', 'refreshButton', 'exportButton', 'scheduleNote',
     'colFund', 'colId', 'col1m', 'col3m', 'col1y', 'col3y', 'col5y',
-    'colVol1y', 'colVol3y', 'colVol5y', 'colVolBlended', 'colScore', 'colWeight', 'colAmount',
+    'colVol1y', 'colVol3y', 'colVol5y', 'colVolBlended', 'colHistory', 'colScore', 'colWeight', 'colAmount',
     'tokenLabel', 'tokenConfirm', 'tokenCancel', 'disclaimerBold', 'disclaimerBody',
   ]) {
     const el = document.getElementById(id);
@@ -357,6 +359,7 @@ function render() {
       <td>${cell(row.volatility3y)}</td>
       <td>${cell(row.volatility5y)}</td>
       <td>${cell(row.volatilityBlended)}</td>
+      <td>${cell(formatHistoryYears(f.metrics.history_years, lang))}</td>
       <td>${cell(row.riskAdjustedScore)}</td>
       <td>
         <div class="weight-bar-wrap"><div class="weight-bar" style="width:${row.weightPct}%"></div></div>
@@ -385,7 +388,7 @@ async function load() {
 load().catch(err => {
   const message = `${t(lang, 'dataLoadErrorPrefix')}${err.message}`;
   const td = document.createElement('td');
-  td.colSpan = 14;
+  td.colSpan = 15;
   td.textContent = message;
   const tr = document.createElement('tr');
   tr.appendChild(td);

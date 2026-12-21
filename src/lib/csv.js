@@ -1,4 +1,4 @@
-import { buildFundRowViewModel } from './formatting.js';
+import { buildFundRowViewModel, formatHistoryYears } from './formatting.js';
 import { t } from './i18n.js';
 
 const NEEDS_QUOTING = /[",\r\n]/;
@@ -19,7 +19,9 @@ export function toCsvRow(fields) {
   return fields.map(escapeCsvField).join(',');
 }
 
-/** @type {Array<[string, (row: import('./formatting.js').FundRowViewModel, lang: import('./i18n.js').Lang) => string]>} */
+/** @typedef {import('./formatting.js').FundRowViewModel & { historyYears: import('./formatting.js').FormattedValue }} CsvRow */
+
+/** @type {Array<[string, (row: CsvRow, lang: import('./i18n.js').Lang) => string]>} */
 const COLUMNS = [
   ['colFund', (row, lang) => (lang === 'he' ? row.nameHe : row.nameEn)],
   ['colId', row => row.id],
@@ -32,6 +34,7 @@ const COLUMNS = [
   ['colVol3y', row => row.volatility3y.text],
   ['colVol5y', row => row.volatility5y.text],
   ['colVolBlended', row => row.volatilityBlended.text],
+  ['colHistory', row => row.historyYears.text],
   ['colScore', row => row.riskAdjustedScore.text],
   ['colWeight', row => `${row.weightPct}%`],
   ['colAmount', row => String(row.amount)],
@@ -49,7 +52,10 @@ const COLUMNS = [
 export function buildFundsCsv(funds, amount, lang) {
   const header = COLUMNS.map(([key]) => t(lang, key));
   const rows = funds.map(fund => {
-    const row = buildFundRowViewModel(fund, amount);
+    const row = {
+      ...buildFundRowViewModel(fund, amount),
+      historyYears: formatHistoryYears(fund.metrics.history_years, lang),
+    };
     return COLUMNS.map(([, pick]) => pick(row, lang));
   });
   return [header, ...rows].map(toCsvRow).join('\r\n') + '\r\n';

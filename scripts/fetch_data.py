@@ -267,9 +267,16 @@ def compute_metrics(series, risk_free_rate=DEFAULT_RISK_FREE_RATE):
         metrics["volatility_blended"] = None
 
     metrics["history_days"] = len(series)
+    metrics["history_years"] = history_years(metrics["history_days"])
     metrics["last_price"] = series[-1]["close"]
     metrics["last_date"] = series[-1]["date"]
     return metrics
+
+
+def history_years(history_days):
+    if history_days is None:
+        return None
+    return round(history_days / TRADING_DAYS_PER_YEAR, 1)
 
 
 def empty_metrics():
@@ -282,6 +289,7 @@ def empty_metrics():
         "risk_adjusted_score",
         "volatility_blended",
         "history_days",
+        "history_years",
         "last_price",
         "last_date",
     ]

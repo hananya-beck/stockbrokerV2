@@ -2,6 +2,8 @@
 // localStorage/IndexedDB, no writes. Pure functions only — safe to unit test
 // without a DOM or a browser.
 
+import { LOCALE } from './i18n.js';
+
 /**
  * @typedef {Object} FormattedValue
  * @property {string} text - Display text, or "—" when the value is unknown.
@@ -53,6 +55,24 @@ export function formatScore(value, options = {}) {
 }
 
 /**
+ * Years of price history, always with one decimal. The unit lives in the
+ * column header, so the text carries none.
+ * @param {number | null | undefined} years - e.g. 4.9.
+ * @param {import('./i18n.js').Lang} [lang]
+ * @returns {FormattedValue} e.g. "4.9", or "—" when unknown.
+ */
+export function formatHistoryYears(years, lang = 'he') {
+  if (years === null || years === undefined || Number.isNaN(years)) {
+    return { text: '—', sign: null };
+  }
+  const text = years.toLocaleString(LOCALE[lang] ?? LOCALE.he, {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+  return { text, sign: null };
+}
+
+/**
  * @param {number} weight - Suggested allocation weight, 0..1.
  * @param {number} totalAmount - Total deposit amount.
  * @returns {number} Rounded ILS amount for this fund.
@@ -83,6 +103,7 @@ export function formatWeightPercent(weight, options = {}) {
  * @property {number | null} volatility_5y
  * @property {number | null} volatility_blended
  * @property {number | null} risk_adjusted_score
+ * @property {number | null} history_years
  */
 
 /**

@@ -10,6 +10,7 @@ import {
   formatRelativeTime,
   summarizeAllocation,
   formatIls,
+  formatHistoryYears,
 } from '../../src/lib/formatting.js';
 
 test('formatPercent formats a positive fraction with a pos sign', () => {
@@ -161,4 +162,25 @@ test('formatIls rounds to whole shekels', () => {
 test('formatIls returns — for unknown values', () => {
   assert.equal(formatIls(null), '—');
   assert.equal(formatIls(undefined), '—');
+});
+
+test('formatHistoryYears renders one decimal in both languages', () => {
+  for (const lang of ['he', 'en']) {
+    assert.deepEqual(formatHistoryYears(4.9, lang), { text: '4.9', sign: null });
+    assert.deepEqual(formatHistoryYears(5, lang), { text: '5.0', sign: null });
+    assert.deepEqual(formatHistoryYears(0, lang), { text: '0.0', sign: null });
+  }
+});
+
+test('formatHistoryYears defaults to he and tolerates an unknown lang', () => {
+  assert.deepEqual(formatHistoryYears(4.9), { text: '4.9', sign: null });
+  assert.deepEqual(formatHistoryYears(4.9, 'xx'), { text: '4.9', sign: null });
+});
+
+test('formatHistoryYears treats null, undefined and NaN as unknown', () => {
+  for (const lang of ['he', 'en']) {
+    assert.deepEqual(formatHistoryYears(null, lang), { text: '—', sign: null });
+    assert.deepEqual(formatHistoryYears(undefined, lang), { text: '—', sign: null });
+    assert.deepEqual(formatHistoryYears(NaN, lang), { text: '—', sign: null });
+  }
 });

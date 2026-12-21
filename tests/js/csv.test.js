@@ -51,7 +51,7 @@ test('buildFundsCsv writes an English header and English names for en', () => {
   assert.equal(header, [
     'Fund', 'Fund ID', '1 month', '3 months', 'Annualized: 1yr', '3yr', '5yr',
     'Volatility (1yr)', 'Volatility (3yr)', 'Volatility (5yr)', 'Blended volatility (1/3/5)',
-    'Risk-adj. score', 'Suggested weight', 'Amount (₪)',
+    'History (years)', 'Risk-adj. score', 'Suggested weight', 'Amount (₪)',
   ].join(','));
   assert.equal(row.split(',')[0], 'TASE 125');
 });
@@ -64,7 +64,13 @@ test('buildFundsCsv writes a Hebrew header and Hebrew names for he', () => {
 
 test('buildFundsCsv mirrors the table cells, with — for unknown values', () => {
   const [, row] = buildFundsCsv([fund()], 1000, 'en').split('\r\n');
-  assert.equal(row, 'TASE 125,5109889,-1.0%,2.0%,17.6%,31.4%,—,18.8%,17.2%,—,17.9%,1.23,25.0%,250');
+  assert.equal(row, 'TASE 125,5109889,-1.0%,2.0%,17.6%,31.4%,—,18.8%,17.2%,—,17.9%,—,1.23,25.0%,250');
+});
+
+test('buildFundsCsv writes the history column in years with one decimal', () => {
+  const [, row] = buildFundsCsv([fund({ metrics: { ...fund().metrics, history_years: 4.9 } })], 1000, 'en')
+    .split('\r\n');
+  assert.equal(row.split(',').at(-4), '4.9');
 });
 
 test('buildFundsCsv keeps the order it is given', () => {

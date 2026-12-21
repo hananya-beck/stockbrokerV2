@@ -15,6 +15,7 @@ from fetch_data import (  # noqa: E402
     compute_metrics,
     empty_metrics,
     fetch_fund_series,
+    history_years,
     iso_last_date,
     merge_points,
     nav_history_payload,
@@ -429,6 +430,25 @@ def _previous_fund(fund_id, last_date="2026-01-02", **metrics):
         "metrics": {**empty_metrics(), "last_date": last_date, **metrics},
         "stale": False,
     }
+
+
+@pytest.mark.parametrize(
+    "days, expected",
+    [(252, 1.0), (1229, 4.9), (630, 2.5), (126, 0.5), (0, 0.0), (None, None)],
+)
+def test_history_years_rounds_to_one_decimal_and_passes_none_through(days, expected):
+    assert history_years(days) == expected
+
+
+def test_compute_metrics_reports_history_years_from_series_length():
+    metrics = compute_metrics(make_series([100.0] * 1229))
+    assert metrics["history_days"] == 1229
+    assert metrics["history_years"] == 4.9
+
+
+def test_empty_metrics_has_history_years_key_set_to_none():
+    assert "history_years" in empty_metrics()
+    assert empty_metrics()["history_years"] is None
 
 
 def test_empty_metrics_has_the_keys_compute_metrics_produces():
