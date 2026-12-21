@@ -28,6 +28,17 @@
     "command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/statusline.mjs"
   },
   "hooks": {
+	"TeammateIdle": [
+	  { 
+		"hooks": [ 
+		  { 
+			"type": "command", 
+			"command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/teammate-idle-gate.mjs", 
+			"timeout": 90 
+		  } 
+		] 
+	  }
+	],
     "PreToolUse": [
       {
         "matcher": "Bash",
