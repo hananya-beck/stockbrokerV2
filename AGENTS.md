@@ -7,7 +7,7 @@ Static dashboard (plain `index.html` + ES modules in `src/lib/`) for a monthly �
 
 ## Policy
 
-- No build step, bundler, framework or npm runtime dependency — GitHub Pages serves the files as committed; everything must run as native ES modules.
+- No build step, bundler, framework or npm runtime dependency for the site — GitHub Pages serves the files as committed; everything the page loads must run as native ES modules. The one exception is the local MCP server in `mcp/` (`@modelcontextprotocol/sdk`, `zod`): it runs on the user's machine through Claude Code, never on the site, and it is the only npm runtime dependency allowed.
 - No leading `/` in any path — the site lives under `/stockbrokerV2/`, and a leading slash 404s on Pages.
 - No secrets, tokens or personal data in the repo — the repo and site are public; the GitHub token the refresh button needs is typed in at runtime and kept only in a JS variable.
 - No browser storage (`localStorage`, `sessionStorage`, IndexedDB, cookies) — a stored token would outlive the tab on a public page.
