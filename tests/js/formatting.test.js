@@ -11,6 +11,7 @@ import {
   summarizeAllocation,
   formatIls,
   formatHistoryYears,
+  isOlderThanDays,
 } from '../../src/lib/formatting.js';
 
 test('formatPercent formats a positive fraction with a pos sign', () => {
@@ -183,6 +184,22 @@ for (const lang of ['he', 'en']) {
     assert.notDeepEqual(formatHistoryYears(0, lang), formatHistoryYears(null, lang));
   });
 }
+
+test('isOlderThanDays is false inside the window and true past it', () => {
+  const now = new Date('2026-12-21T12:00:00Z');
+  assert.equal(isOlderThanDays('2026-12-20T12:00:00Z', now, 2), false);
+  assert.equal(isOlderThanDays('2026-12-19T11:00:00Z', now, 2), true);
+});
+
+test('isOlderThanDays is false exactly at the boundary', () => {
+  const now = new Date('2026-12-21T12:00:00Z');
+  assert.equal(isOlderThanDays('2026-12-19T12:00:00Z', now, 2), false);
+});
+
+test('isOlderThanDays treats an unreadable timestamp as old', () => {
+  assert.equal(isOlderThanDays('not a date', new Date(), 2), true);
+  assert.equal(isOlderThanDays(undefined, new Date(), 2), true);
+});
 
 test('formatHistoryYears treats null, undefined and NaN as unknown', () => {
   for (const lang of ['he', 'en']) {

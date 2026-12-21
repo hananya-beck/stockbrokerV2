@@ -99,6 +99,7 @@
   footer { color: var(--muted); font-size: var(--font-size-xs); margin-top: var(--space-8); line-height: var(--line-height-relaxed); }
   .summary td { font-weight: 700; border-top: 2px solid var(--border); padding-top: var(--space-4); }
   .updated { color: var(--muted); font-size: var(--font-size-sm); }
+  .updated.warn { color: var(--bad); font-weight: 600; }
   .schedule-note { margin: var(--space-3) 0 0; }
   .refresh-btn {
     font: inherit;
@@ -211,7 +212,7 @@
 </div>
 
 <script type="module">
-import { buildFundRowViewModel, formatHistoryYears, formatIls, formatRelativeTime, summarizeAllocation } from './src/lib/formatting.js';
+import { buildFundRowViewModel, formatHistoryYears, formatIls, formatRelativeTime, isOlderThanDays, summarizeAllocation } from './src/lib/formatting.js';
 import { buildFundsCsv } from './src/lib/csv.js';
 import { describeApiError, describeRunState, dispatchedRunId, dispatchedRunsQuery, isPastDeadline, pickDispatchedRun } from './src/lib/refresh.js';
 import { DIRECTION, LOCALE, resolveLang, t, withLang } from './src/lib/i18n.js';
@@ -321,12 +322,18 @@ for (const btn of document.querySelectorAll('.lang-switch button')) {
   btn.addEventListener('click', () => setLang(/** @type {HTMLElement} */ (btn).dataset.lang));
 }
 
+const STALE_AFTER_DAYS = 2;
+
 function showData(newData) {
   data = newData;
   exportBtn.disabled = false;
-  document.getElementById('updated').textContent =
+  const updated = document.getElementById('updated');
+  const stale = isOlderThanDays(data.generated_at, new Date(), STALE_AFTER_DAYS);
+  updated.classList.toggle('warn', stale);
+  updated.textContent =
     t(lang, 'updatedPrefix') + new Date(data.generated_at).toLocaleString(LOCALE[lang]) +
-    ' (' + formatRelativeTime(data.generated_at, new Date(), lang) + ')';
+    ' (' + formatRelativeTime(data.generated_at, new Date(), lang) + ')' +
+    (stale ? ' · ' + t(lang, 'dataStale') : '');
   render();
 }
 

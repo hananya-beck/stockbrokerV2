@@ -210,6 +210,22 @@ export function formatRelativeTime(isoDate, now, lang = 'he') {
 }
 
 /**
+ * True when a timestamp is more than `days` old, or cannot be read at all, so the page warns instead of showing old data silently.
+ * `now` is passed in so the function stays pure and testable.
+ * @param {string} isoDate - ISO 8601 timestamp, e.g. data.generated_at.
+ * @param {Date} now
+ * @param {number} days
+ * @returns {boolean}
+ */
+export function isOlderThanDays(isoDate, now, days) {
+  const then = new Date(isoDate).getTime();
+  if (Number.isNaN(then)) {
+    return true;
+  }
+  return now.getTime() - then > days * 24 * 60 * 60 * 1000;
+}
+
+/**
  * @typedef {Object} AllocationSummary
  * @property {number} fundCount
  * @property {number} totalAmount - Sum of the rounded per-fund amounts, so
