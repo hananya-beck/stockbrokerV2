@@ -11,6 +11,7 @@ import os
 import sys
 import statistics
 import time
+import urllib.error
 import urllib.request
 from datetime import UTC, date, datetime
 from http.cookiejar import CookieJar
@@ -54,6 +55,13 @@ PARTIAL_HISTORY_DISCOUNT = 0.5
 # When shifting scores positive, the worst fund is placed this fraction of the
 # score range above zero, so it still gets some share above MIN_WEIGHT.
 SHIFT_FLOOR_FRACTION = 0.1
+
+
+def describe_fetch_error(exc):
+    if not isinstance(exc, urllib.error.HTTPError):
+        return str(exc)
+    body = exc.read(300).decode("utf-8", errors="replace")
+    return f"{exc} url={exc.url} headers={dict(exc.headers)} body={body!r}"
 
 
 def build_opener():
@@ -395,7 +403,7 @@ def main():
             series_by_id[entry["id"]] = series
         except Exception as exc:  # noqa: BLE001 - one bad fund shouldn't stop the run
             failures.append(entry["id"])
-            print(f"Failed to fetch fund {entry['id']}: {exc}", file=sys.stderr)
+            print(f"Failed to fetch fund {entry['id']}: {describe_fetch_error(exc)}", file=sys.stderr)
             funds.append(
                 {
                     **entry,

@@ -1,6 +1,8 @@
+import io
 import json
 import math
 import sys
+import urllib.error
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -13,6 +15,7 @@ from fetch_data import (  # noqa: E402
     annualized_return,
     annualized_volatility,
     compute_metrics,
+    describe_fetch_error,
     empty_metrics,
     fetch_fund_series,
     history_years,
@@ -27,6 +30,21 @@ from fetch_data import (  # noqa: E402
 
 def make_series(prices):
     return [{"date": f"day{i}", "close": p} for i, p in enumerate(prices)]
+
+
+def test_describe_fetch_error_includes_status_headers_and_body_for_http_errors():
+    exc = urllib.error.HTTPError(
+        "https://example.test/quote", 403, "Forbidden", {"Server": "edge"}, io.BytesIO(b"blocked")
+    )
+    message = describe_fetch_error(exc)
+    assert "403" in message
+    assert "https://example.test/quote" in message
+    assert "'Server': 'edge'" in message
+    assert "blocked" in message
+
+
+def test_describe_fetch_error_uses_plain_text_for_other_errors():
+    assert describe_fetch_error(ValueError("empty price series")) == "empty price series"
 
 
 def test_trailing_return_simple_growth():
