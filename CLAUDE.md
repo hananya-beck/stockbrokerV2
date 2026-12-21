@@ -26,3 +26,5 @@ Measured on this repo (homework exercises 1–10). Try the first row that fits; 
 | The same question for every file | Workflow | 5 agents, 520,923 tokens, 12.7 s (exercise 9); 8–12 agents, 0.83–1.24M tokens (exercise 10) | One search answers it: the colour check was redone with one Grep call and 0 subagent tokens |
 
 Agent teams (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` in `.claude/settings.json`) stay on only for work that splits into independent pieces; for one read or one edit, turn it off, because a teammate runs in the same window and spends its own tokens (exercise 1).
+
+Team work is split by lane (`.claude/agents/lane-*.md`): each file has one owner, and a teammate who needs a change in another lane's file messages that owner instead of editing it (exercises 5 and 7).
